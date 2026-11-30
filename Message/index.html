@@ -222,6 +222,7 @@ if (/^\d+-\d+-[0-9a-f]+-[0-9a-f]*$/i.test(Parts[0])) {
     let Result = Decrypt(Parts[0], Parts[1] || Key)
 
     document.body.replaceChildren(document.createElement("p"))
+    document.querySelector("p").style.whiteSpace = "pre-wrap"
     document.querySelector("p").textContent = Result.Message ?? Result.Error
 } else {
     Get("EncryptButton").addEventListener("click", function() {
