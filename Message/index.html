@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timed Message</title>
+<meta name="color-scheme" content="light dark">
+<title>Message</title>
 <style>
-    :root {
+    #Menu {
         --Page: #e9edf2;
         --Panel: #f7f9fb;
         --Ink: #14202e;
@@ -13,11 +14,15 @@
         --Line: #c3ccd7;
         --Accent: #1d4f91;
         --AccentText: #ffffff;
-        --Bad: #a3262a;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+        color: var(--Ink);
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
+        #Menu {
             --Page: #0f1620;
             --Panel: #17212d;
             --Ink: #e6ecf3;
@@ -25,57 +30,34 @@
             --Line: #2b3a4b;
             --Accent: #6aa6f0;
             --AccentText: #0b1520;
-            --Bad: #ff8a8d;
         }
     }
 
-    * { box-sizing: border-box; }
+    body:has(#Menu) { background: #e9edf2; }
 
-    body {
-        margin: 0;
-        padding: 32px 16px 64px;
-        background: var(--Page);
-        color: var(--Ink);
-        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    @media (prefers-color-scheme: dark) {
+        body:has(#Menu) { background: #0f1620; }
     }
 
-    main {
-        max-width: 640px;
-        margin: 0 auto;
-    }
+    #Menu * { box-sizing: border-box; }
 
-    h1 {
+    #Menu h1 {
         margin: 0 0 4px;
         font: 600 28px/1.2 Georgia, "Times New Roman", serif;
-        letter-spacing: -0.01em;
     }
 
-    h2 {
-        margin: 0 0 12px;
-        font: 600 18px/1.3 Georgia, "Times New Roman", serif;
-    }
+    #Menu .Lead { margin: 0 0 24px; color: var(--Quiet); }
 
-    p.Lead {
-        margin: 0 0 28px;
-        color: var(--Quiet);
-    }
-
-    section {
-        margin: 0 0 20px;
+    #Menu section {
         padding: 20px;
         background: var(--Panel);
         border: 1px solid var(--Line);
         border-radius: 6px;
     }
 
-    label {
-        display: block;
-        margin: 0 0 12px;
-        font-size: 14px;
-        color: var(--Quiet);
-    }
+    #Menu label { display: block; margin: 0 0 12px; font-size: 14px; color: var(--Quiet); }
 
-    input, textarea {
+    #Menu input, #Menu textarea {
         display: block;
         width: 100%;
         margin-top: 4px;
@@ -87,12 +69,11 @@
         font: inherit;
     }
 
-    textarea { min-height: 84px; resize: vertical; }
+    #Menu textarea { min-height: 84px; resize: vertical; }
+    #Menu .Row { display: flex; gap: 12px; }
+    #Menu .Row label { flex: 1; }
 
-    .Row { display: flex; gap: 12px; }
-    .Row label { flex: 1; }
-
-    button {
+    #Menu button {
         padding: 9px 16px;
         background: var(--Accent);
         color: var(--AccentText);
@@ -102,15 +83,10 @@
         cursor: pointer;
     }
 
-    button.Plain {
-        background: transparent;
-        color: var(--Accent);
-        border: 1px solid var(--Line);
-    }
+    #Menu button.Plain { background: transparent; color: var(--Accent); border: 1px solid var(--Line); }
+    #Menu :focus-visible { outline: 2px solid var(--Accent); outline-offset: 2px; }
 
-    :focus-visible { outline: 2px solid var(--Accent); outline-offset: 2px; }
-
-    .Output {
+    #Menu .Output {
         margin-top: 16px;
         padding: 12px;
         background: var(--Page);
@@ -120,28 +96,22 @@
         font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
     }
 
-    .Output[hidden] { display: none; }
-    .Output a { color: var(--Accent); }
-    .Output.Error { color: var(--Bad); font-family: inherit; }
-    .Output.Message { font-family: inherit; font-size: 16px; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
-    .Actions { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
-    .Note { color: var(--Quiet); font-size: 14px; }
+    #Menu .Output[hidden] { display: none; }
+    #Menu .Output a { color: var(--Accent); }
+    #Menu .Actions { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+    #Menu .Note { color: var(--Quiet); font-size: 14px; }
 
-    @media (max-width: 520px) { .Row { flex-direction: column; gap: 0; } }
+    @media (max-width: 520px) { #Menu .Row { flex-direction: column; gap: 0; } }
 </style>
 </head>
 <body>
-<main>
-    <h1>Timed message</h1>
-    <p class="Lead">Lock a message with a secret. It can only be opened during the time window you choose.</p>
+<div id="Menu">
+    <h1>Message</h1>
+    <p class="Lead">Write a message and get a link that only works during the time window you choose.</p>
 
     <section>
-        <h2>Encrypt</h2>
         <label>Message
             <textarea id="MessageInput" placeholder="Secret Message here"></textarea>
-        </label>
-        <label>Secret
-            <input id="EncryptSecret" type="text" autocomplete="off">
         </label>
         <div class="Row">
             <label>Opens in (seconds)
@@ -160,24 +130,13 @@
             </div>
         </div>
     </section>
-
-    <section>
-        <h2>Decrypt</h2>
-        <label>Link or encoded part
-            <input id="DataInput" type="text" autocomplete="off">
-        </label>
-        <label>Secret
-            <input id="DecryptSecret" type="text" autocomplete="off">
-        </label>
-        <button id="DecryptButton" type="button">Open message</button>
-        <div id="ResultBox" class="Output" hidden></div>
-    </section>
-</main>
+</div>
 
 <script>
 let Encoder = new TextEncoder(), Decoder = new TextDecoder()
+let Key = "HighskyY8K"
 let Hash, Crypt, ToHex, FromHex, Sign, Encrypt, Decrypt
-let Get, Encoded, Extract, Show
+let Get
 
 Hash = function(Bytes) {
     let Value = 2166136261
@@ -256,54 +215,35 @@ Get = function(Id) {
     return document.getElementById(Id)
 }
 
-Extract = function(Text) {
-    return Text.trim().split(/[\/#]/).pop()
-}
+// Opened from a link: <encoded part> or <encoded part>&<secret>
+let Parts = decodeURIComponent(location.hash || location.pathname).split(/[\/#]/).pop().split("&")
 
-Show = function(Box, Text, Class) {
-    Box.className = "Output " + Class
-    Box.textContent = Text
-    Box.hidden = false
-}
+if (/^\d+-\d+-[0-9a-f]+-[0-9a-f]*$/i.test(Parts[0])) {
+    let Result = Decrypt(Parts[0], Parts[1] || Key)
 
-Get("EncryptButton").addEventListener("click", function() {
-    let Start = Math.floor(Date.now() / 1000) + Math.max(0, Math.floor(Number(Get("DelayInput").value) || 0))
-    let Link = "https://highskyY8K.github.io/Message/" + Encrypt(
-        Get("MessageInput").value,
-        Get("EncryptSecret").value,
-        Start,
-        Math.max(0, Math.floor(Number(Get("DurationInput").value) || 0))
-    )
+    document.body.replaceChildren(document.createElement("p"))
+    document.querySelector("p").textContent = Result.Message ?? Result.Error
+} else {
+    Get("EncryptButton").addEventListener("click", function() {
+        let Link = "https://highskyY8K.github.io/Message/" + Encrypt(
+            Get("MessageInput").value,
+            Key,
+            Math.floor(Date.now() / 1000) + Math.max(0, Math.floor(Number(Get("DelayInput").value) || 0)),
+            Math.max(0, Math.floor(Number(Get("DurationInput").value) || 0))
+        )
 
-    Get("LinkOutput").href = Link
-    Get("LinkOutput").textContent = Link
-    Get("CopyNote").textContent = ""
-    Get("LinkBox").hidden = false
-})
+        Get("LinkOutput").href = Link
+        Get("LinkOutput").textContent = Link
+        Get("CopyNote").textContent = ""
+        Get("LinkBox").hidden = false
+    })
 
-Get("CopyButton").addEventListener("click", function() {
-    navigator.clipboard.writeText(Get("LinkOutput").textContent).then(
-        () => Get("CopyNote").textContent = "Copied",
-        () => Get("CopyNote").textContent = "Copy failed. Select the link and copy it manually."
-    )
-})
-
-Get("DecryptButton").addEventListener("click", function() {
-    let Result = Decrypt(Extract(Get("DataInput").value), Get("DecryptSecret").value)
-
-    if (Result.Error) {
-        Show(Get("ResultBox"), Result.Error, "Error")
-    } else {
-        Show(Get("ResultBox"), Result.Message, "Message")
-    }
-})
-
-// Opened from a link: fill in the encoded part from the address bar
-Encoded = Extract(location.hash || location.pathname)
-
-if (/^\d+-\d+-[0-9a-f]+-[0-9a-f]*$/i.test(Encoded)) {
-    Get("DataInput").value = Encoded
-    Get("DecryptSecret").focus()
+    Get("CopyButton").addEventListener("click", function() {
+        navigator.clipboard.writeText(Get("LinkOutput").textContent).then(
+            () => Get("CopyNote").textContent = "Copied",
+            () => Get("CopyNote").textContent = "Copy failed. Select the link and copy it manually."
+        )
+    })
 }
 </script>
 </body>
